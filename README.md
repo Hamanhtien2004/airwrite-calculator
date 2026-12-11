@@ -1,6 +1,6 @@
 # AirWrite: viết trong không gian và giải toán
 
-Ứng dụng viết phép tính bằng đầu bút/nắp bút **màu xanh dương** trước webcam, nhận diện chữ viết tay bằng CNN và tính kết quả. Dự án có bản **web chạy trực tiếp trên trình duyệt** và bản desktop Python. Camera, nét viết và suy luận mô hình được xử lý trên thiết bị; không cần máy chủ nhận diện.
+Ứng dụng viết phép tính bằng **ngón trỏ trước webcam**, nhận diện chữ viết tay bằng CNN và tính kết quả. Bản **web chạy trực tiếp trên trình duyệt** dùng MediaPipe để theo dõi bàn tay: giơ ngón trỏ để viết, nắm tay để chốt phép tính rồi viết tiếp. Chế độ bút xanh và bản desktop Python dùng đầu bút/nắp bút **màu xanh dương**. Camera, nét viết và suy luận mô hình được xử lý trên thiết bị; không cần máy chủ nhận diện.
 
 Bản bàn giao có trọng số đã huấn luyện thật trong `models/air_math_cnn.pth`: **98,8961% trên 40.401 mẫu test**, vượt mục tiêu 98,5%; riêng ký hiệu toán học đạt 99,2519% trên 401 mẫu. **69 kiểm thử Python đạt**. Các số liệu này đánh giá ký tự trên bộ dữ liệu; độ chính xác biểu thức viết trực tiếp trước webcam cần đo riêng. Xem [báo cáo đối chiếu và nghiệm thu](docs/NGHIEM_THU.md) và [báo cáo mô hình](models/air_math_cnn.metrics.json).
 
@@ -8,12 +8,14 @@ Bản bàn giao có trọng số đã huấn luyện thật trong `models/air_ma
 
 **[Mở AirWrite trên GitHub Pages](https://hamanhtien2004.github.io/airwrite-calculator/)** · [Kho mã nguồn](https://github.com/Hamanhtien2004/airwrite-calculator)
 
-1. Mở trang bằng Chrome hoặc Edge; đợi thông báo **Mô hình đã sẵn sàng**.
-2. Chọn phép tính mẫu hoặc kéo chuột/ngón tay trên bảng rồi bấm **Nhận diện & tính**.
-3. Để viết trong không gian, bấm **Bật camera**, cấp quyền và đưa đầu bút xanh vào khung hình. Giữ Space/P hoặc bật Nhấc bút khi chuyển nét.
-4. Kiểm tra các dự đoán, chọn dự đoán khác hoặc sửa trực tiếp biểu thức trước khi tính.
+1. Mở trang bằng Chrome hoặc Edge; bấm **Bật camera**, cấp quyền và đợi thấy các điểm khớp trên bàn tay. Giữ cả bàn tay đủ sáng, nằm trọn trong khung hình.
+2. **Giơ riêng ngón trỏ**, gập các ngón còn lại và di chuyển để viết. Mở bàn tay để nhấc bút khi chuyển nét. Camera nhận tay xong sẽ tự cho phép viết bằng cử chỉ.
+3. **Nắm tay khoảng 0,5 giây** để chốt một phép tính và chạy nhận diện. Giữ nguyên nắm tay chỉ gửi một lệnh; mất dấu tay không được coi là chốt lệnh.
+4. Kiểm tra các dự đoán, chọn dự đoán khác hoặc sửa trực tiếp biểu thức nếu cần. **Giơ ngón trỏ lần nữa để viết phép tiếp theo trên bảng mới**; kết quả trước vẫn được giữ lại trong lúc viết.
 
-Mô hình ONNX được tải cùng website và chạy bằng WebAssembly trong Web Worker. Webcam cần HTTPS hoặc localhost. Có thể dùng bảng viết và bộ tính khi không cấp quyền camera. Hai bài thuyết trình có thể tải tại mục Về AirWrite trên web hoặc từ thư mục [presentations](presentations).
+Nút **Tạm dừng viết** và công tắc **Nhấc bút / tạm dừng** cho phép dừng thao tác camera. Bạn cũng có thể giữ Space/P để nhấc bút, chọn phép tính mẫu hoặc kéo chuột/ngón tay trực tiếp trên bảng rồi bấm **Nhận diện & tính**. Chế độ **Bút xanh** là tùy chọn riêng, cần bấm **Cho phép viết** sau khi đã nhận đúng vị trí đầu bút; vật màu xanh khác có thể gây nhiễu ở chế độ này.
+
+Mô hình MediaPipe Hand Landmarker và mô hình ONNX được tải cùng website, chạy bằng WebAssembly trong các Web Worker. Webcam cần HTTPS hoặc localhost. Có thể dùng bảng viết và bộ tính khi không cấp quyền camera. Nếu chưa thấy các điểm khớp trên tay, điều chỉnh ánh sáng và vị trí tay trước; trạng thái **Chưa thấy bàn tay** không thể tạo nét hoặc chốt lệnh. Hai bài thuyết trình có thể tải tại mục Về AirWrite trên web hoặc từ thư mục [presentations](presentations).
 
 ![Giao diện web AirWrite](docs/web/desktop.png)
 
@@ -62,7 +64,7 @@ Set-Location -LiteralPath 'D:\vẽ trong khooomg gian\Air_Writing_Math_Calculato
 
 Video gốc là cảnh quay hội thảo có màn hình trình diễn; chế độ video chỉ dùng kiểm tra kỹ thuật đọc khung hình, không phải dữ liệu camera sạch để đánh giá độ chính xác theo dõi.
 
-## Cách viết
+## Cách viết trên bản desktop bằng bút xanh
 
 1. Đặt camera trước mặt, dùng hậu cảnh ít màu xanh. Đưa đầu bút xanh vào khung hình bên phải. Camera được lật gương để viết thuận chiều.
 2. Viết từng chữ số và dấu toán học từ trái sang phải, chừa khoảng trống giữa các ký tự. Nét vàng hiện trên camera và nét đen hiện trên bảng trái.
@@ -74,7 +76,7 @@ Bạn cũng có thể **kéo chuột trên bảng trắng** để viết khi ch�
 
 Mô hình hình ảnh có **14 lớp: 0–9, +, −, ×, ÷**. Hãy viết dấu nhân bằng hai nét chéo, dấu chia bằng một gạch với hai chấm hoặc dấu `/`. Dấu bằng, dấu ngoặc và dấu thập phân không thuộc 14 lớp. Bộ tính văn bản chấp nhận dấu ngoặc, số thập phân, số âm và các biến thể `x`, `X`, `×`, `÷`, `:`. Không dùng `eval()`; chỉ các nút AST cho số và bốn toán tử được phép.
 
-## Hiệu chỉnh HSV và xử lý sự cố
+## Hiệu chỉnh HSV và xử lý sự cố bản desktop
 
 - Ngưỡng mặc định: **H 95–130, S 120–255, V 70–255** theo OpenCV. Ba cặp thanh trượt chỉnh ngưỡng thấp/cao; nhấn “Mặc định HSV” để khôi phục. Ngưỡng thấp cần nhỏ hơn hoặc bằng ngưỡng cao.
 - Bật **Xem mặt nạ màu** để thấy phần được lọc. Đầu bút nên là một vùng trắng nhỏ trong mặt nạ. Bộ theo dõi chọn contour lớn nhất có diện tích **150 < A < 3000 px** trên khung chuẩn 640×480; áo xanh hoặc vật thể quá lớn bị loại theo diện tích, nhưng vật xanh nhỏ khác vẫn có thể gây nhiễu.

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#175de5">
-  <meta name="description" content="Viết phép tính trong không gian bằng bút xanh, nhận diện nét viết và tính kết quả ngay trong trình duyệt.">
+  <meta name="description" content="Theo dõi bàn tay để viết phép tính trong không gian, nhận diện nét viết và tính kết quả ngay trong trình duyệt.">
   <title>AirWrite | Viết trong không gian, tính ngay trên web</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -26,11 +26,11 @@
   <header class="site-header">
     <a class="wordmark" href="./" aria-label="AirWrite, trang chính"><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30 19.8 7 33 30M12.5 21h15M8 33c7-7 16 7 25-3"/></svg>AirWrite<span class="brand-period">.</span></a>
     <nav aria-label="Điều hướng chính"><a class="nav-current" href="#workspace" aria-current="page">Bảng viết</a><a href="#how-to">Cách sử dụng</a><a href="#about">Về AirWrite</a></nav>
-    <p class="header-note">Một đầu bút xanh. Một phép tính mới.</p>
+    <p class="header-note">Viết bằng tay. Tính ngay trên web.</p>
   </header>
   <main id="workspace" class="app-shell">
     <div class="workspace-intro">
-      <div><h1>Viết trong không gian.<br class="mobile-break"> Tính ngay trên web.</h1><p>Đưa đầu bút xanh trước camera, hoặc viết bằng chuột trên bảng bên dưới.</p></div>
+      <div><h1>Viết trong không gian.<br class="mobile-break"> Tính ngay trên web.</h1><p>Giơ ngón trỏ để viết. Nắm tay để tính. Giơ ngón trỏ lần nữa để viết tiếp.</p></div>
       <div class="model-state"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span id="modelStatus" role="status">Đang chuẩn bị bộ nhận diện…</span></div>
     </div>
     <div class="workspace-grid">
@@ -38,7 +38,7 @@
         <div class="panel-heading"><h2 id="writing-title">Bảng nét viết</h2><button id="save" class="icon-button" type="button" title="Lưu nét viết PNG" aria-label="Lưu nét viết dưới dạng PNG"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></button></div>
         <div class="trace-stage">
           <canvas id="traceCanvas" width="640" height="480" tabindex="0" aria-label="Bảng viết phép tính. Kéo chuột hoặc dùng bút cảm ứng để viết.">Trình duyệt của bạn cần hỗ trợ canvas để viết.</canvas>
-          <div id="traceEmpty" class="trace-empty" aria-hidden="true"><svg class="empty-pen" viewBox="0 0 64 64"><path d="m41 13 10 10M10 54l12-3 31-31a7.1 7.1 0 0 0-10-10L12 41l-2 13ZM34 54h20"/></svg><strong>Phép tính bắt đầu từ một nét viết</strong><span>Viết số và các dấu +, −, ×, ÷ tại đây</span></div>
+          <div id="traceEmpty" class="trace-empty" aria-hidden="true"><svg class="empty-pen" viewBox="0 0 64 64"><path d="m41 13 10 10M10 54l12-3 31-31a7.1 7.1 0 0 0-10-10L12 41l-2 13ZM34 54h20"/></svg><strong>Phép tính bắt đầu từ một nét viết</strong><span>Dùng bàn tay trước camera hoặc kéo trực tiếp trên bảng</span></div>
         </div>
         <div class="canvas-toolbar">
           <button id="recognize" class="button button-recognize" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span>Nhận diện & tính</span><kbd aria-hidden="true">↵</kbd></button>
@@ -60,14 +60,21 @@
       </section>
       <section class="camera-panel panel" aria-labelledby="camera-title">
         <div class="panel-heading"><h2 id="camera-title">Camera của bạn</h2><button id="startCamera" class="button button-camera" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Bật camera</span></button></div>
+        <div class="tracking-controls">
+          <div class="tracking-controls-row"><label for="trackingMode">Theo dõi <select id="trackingMode" aria-describedby="gestureHelp"><option value="hand" selected>Bàn tay</option><option value="marker">Bút xanh</option></select></label><button id="armWriting" class="button button-arm" type="button" aria-pressed="false" aria-describedby="gestureHelp" disabled>Tạm dừng viết</button></div>
+          <p id="trackingStatus" class="tracking-status" role="status">Bật camera để nhận diện bàn tay</p>
+          <p id="gestureHelp" class="gesture-help">Giơ riêng ngón trỏ để viết; mở bàn tay để chuyển nét. Nắm tay khoảng 0,5 giây để chốt phép tính, rồi giơ ngón trỏ để viết phép tiếp theo.</p>
+        </div>
         <div id="cameraFrame" class="camera-stage">
           <video id="cameraVideo" autoplay muted playsinline aria-label="Camera trực tiếp được lật gương"></video>
           <canvas id="cameraOverlay" width="640" height="480" aria-hidden="true"></canvas>
-          <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-placeholder-icon"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="15" width="28" height="26" rx="6"/><path d="m35 22 14-7v27l-14-7M14 9h14"/></svg></div><strong>Mở camera, đưa ý tưởng vào không gian</strong><p>Dùng đầu bút hoặc nắp bút màu xanh dương<br>để viết trước camera.</p></div>
+          <span id="gestureFeedback" class="gesture-feedback" hidden></span>
+          <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-placeholder-icon"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="15" width="28" height="26" rx="6"/><path d="m35 22 14-7v27l-14-7M14 9h14"/></svg></div><strong>Bật camera để bắt đầu viết</strong><p>Giơ ngón trỏ để vẽ nét.<br>Nắm tay để nhận diện và tính.</p></div>
         </div>
         <div class="camera-meta"><span id="cameraStatus" role="status">Camera đang tắt</span><span id="frameTiming" class="timing"></span></div>
-        <div class="pen-control"><div><label class="switch-label" for="pause"><input id="pause" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span id="pauseLabel">Nhấc bút / tạm dừng</span></label><p>Giữ <kbd>Space</kbd> hoặc <kbd>P</kbd> khi chuyển nét.<br>Che bút hơn 0,35 giây cũng sẽ ngắt nét.</p></div><span id="penStatus" class="pen-status" role="status">Chưa thấy bút</span></div>
-        <details class="hsv-settings" id="hsvSettings">
+        <output id="commandResult" class="command-result" aria-live="polite" hidden></output>
+        <div class="pen-control"><div><label class="switch-label" for="pause"><input id="pause" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span id="pauseLabel">Nhấc bút / tạm dừng</span></label><p>Mở bàn tay hoặc đưa tay khỏi khung hình để ngắt nét. Bạn cũng có thể giữ <kbd>Space</kbd> hoặc <kbd>P</kbd> để tạm dừng.</p></div><span id="penStatus" class="pen-status" role="status">Bật camera để viết</span></div>
+        <details class="hsv-settings" id="hsvSettings" hidden>
           <summary><span><svg class="icon" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>Hiệu chỉnh màu bút</span><svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
           <p class="settings-description">Điều chỉnh khi bút khó được nhận ra hoặc camera bắt nhầm vật màu xanh.</p>
           <div class="hsv-grid">
@@ -78,26 +85,27 @@
           </div>
           <div class="settings-footer"><label class="checkbox-label" for="showMask"><input id="showMask" type="checkbox">Xem mặt nạ màu</label><button id="resetHsv" type="button" class="text-button">Khôi phục mặc định</button></div>
         </details>
-        <div class="quick-guide"><h2>Để nét viết rõ hơn</h2><ul><li>Dùng nền phòng ít đồ vật màu xanh.</li><li>Viết to, từ trái sang phải và cách các ký tự.</li><li>Nhấc bút khi chuyển sang nét hoặc số mới.</li></ul></div>
+        <div class="quick-guide"><h2>Ba cử chỉ để viết và tính</h2><ul><li>Giơ riêng ngón trỏ, gập các ngón còn lại và di chuyển để viết.</li><li>Mở bàn tay để nhấc bút, chuyển sang nét tiếp theo.</li><li>Nắm tay khoảng 0,5 giây để tính; giơ ngón trỏ để bắt đầu phép mới.</li></ul></div>
         <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span>Camera và nét viết được xử lý trên thiết bị của bạn, không gửi lên máy chủ.</span></p>
       </section>
     </div>
-    <div class="app-notice" role="status" aria-live="polite"><span class="notice-mark" aria-hidden="true">i</span><p id="notice">Bắt đầu bằng một phép tính mẫu, vẽ trên bảng hoặc bật camera để viết bằng bút xanh.</p></div>
+    <div class="app-notice" role="status" aria-live="polite"><span class="notice-mark" aria-hidden="true">i</span><p id="notice">Bật camera và đợi thấy các điểm khớp trên tay. Giơ ngón trỏ để viết, mở bàn tay để ngắt nét, nắm tay để chốt phép tính.</p></div>
     <section id="how-to" class="how-to-section" aria-labelledby="how-to-title">
       <div class="how-to-title"><h2 id="how-to-title">Từ không gian<br> đến đáp án.</h2><p>Không cần cài ứng dụng. Mở trình duyệt và bắt đầu viết.</p></div>
-      <ol class="steps-list"><li><span class="step-number">1</span><div><h3>Đưa bút xanh vào khung hình</h3><p>Bật camera và cho phép truy cập. Nét viết xuất hiện đồng thời trên camera và bảng trắng.</p></div></li><li><span class="step-number">2</span><div><h3>Viết và ngắt nét</h3><p>Viết các số cùng dấu +, −, ×, ÷. Giữ Space hoặc P khi di chuyển sang nét tiếp theo.</p></div></li><li><span class="step-number">3</span><div><h3>Nhận diện, kiểm tra, tính</h3><p>Nhấn Enter để nhận diện. Chọn dự đoán hoặc sửa biểu thức trước khi tính kết quả.</p></div></li></ol>
+      <ol class="steps-list"><li><span class="step-number">1</span><div><h3>Bật camera và đưa tay vào khung hình</h3><p>Cho phép truy cập camera và đợi thấy các điểm khớp trên bàn tay. Giữ cả bàn tay trong khung hình, đủ sáng và không bị che khuất.</p></div></li><li><span class="step-number">2</span><div><h3>Giơ ngón trỏ để viết</h3><p>Gập các ngón còn lại, di chuyển đầu ngón trỏ để vẽ. Mở bàn tay khi chuyển nét. Viết to, từ trái sang phải và chừa khoảng cách giữa các ký tự.</p></div></li><li><span class="step-number">3</span><div><h3>Nắm tay để tính, rồi viết tiếp</h3><p>Nắm tay khoảng 0,5 giây để chốt một phép tính. Kiểm tra kết quả, rồi giơ ngón trỏ để viết trên bảng mới; kết quả trước vẫn được giữ lại. Bạn cũng có thể nhấn Enter hoặc sửa trực tiếp ô biểu thức.</p></div></li></ol>
     </section>
     <section id="about" class="about-section" aria-labelledby="about-title">
-      <div><h2 id="about-title">Một bảng viết nhỏ.<br> Một cách tương tác khác.</h2><p>AirWrite kết hợp theo dõi màu bút, nhận diện chữ viết tay và bộ tính toán an toàn. Phù hợp để thử nghiệm thị giác máy tính, học toán và trình diễn tương tác với camera.</p><div class="presentation-links"><a href="./downloads/AirWrite_Gioi_Thieu_San_Pham.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Thuyết trình sản phẩm</a><a href="./downloads/AirWrite_Cong_Nghe_Thuat_Toan.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Công nghệ & thuật toán</a></div></div>
+      <div><h2 id="about-title">Một bảng viết nhỏ.<br> Một cách tương tác khác.</h2><p>AirWrite dùng MediaPipe để theo dõi khớp bàn tay, CNN để nhận diện chữ viết và bộ tính toán an toàn để giải biểu thức. Bạn cũng có thể chọn chế độ Bút xanh hoặc viết trực tiếp trên bảng.</p><div class="presentation-links"><a href="./downloads/AirWrite_Gioi_Thieu_San_Pham.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Thuyết trình sản phẩm</a><a href="./downloads/AirWrite_Cong_Nghe_Thuat_Toan.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Công nghệ & thuật toán</a></div></div>
       <div class="about-notes">
-        <details><summary>Mô hình nhận diện những gì?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Mô hình nhận diện 14 lớp: các chữ số từ 0 đến 9 và bốn dấu +, −, ×, ÷. Khi nhập bằng bàn phím, bộ tính còn hỗ trợ số thập phân, số âm và dấu ngoặc.</p></details>
+        <details><summary>Ứng dụng nhận diện tay và nét viết thế nào?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Bộ theo dõi tìm 21 điểm khớp bàn tay và dùng đầu ngón trỏ làm vị trí viết. Giơ riêng ngón trỏ để vẽ, mở bàn tay để ngắt nét và nắm tay khoảng 0,5 giây để chốt. Giữ nguyên nắm tay chỉ chốt một lần. Mô hình chữ viết nhận diện 14 lớp: 0–9 và bốn dấu +, −, ×, ÷. Bộ tính văn bản còn hỗ trợ số thập phân, số âm và dấu ngoặc.</p></details>
+        <details><summary>Vì sao bật camera chưa thấy nét vẽ?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Đợi bộ theo dõi tải xong và thấy các điểm khớp trên tay. Giữ cả bàn tay trong khung hình, đủ sáng; giơ riêng ngón trỏ và gập các ngón còn lại. Kiểm tra nút tạm dừng và công tắc nhấc bút nếu tay đã được nhận mà chưa có nét. Chế độ Bút xanh cần cho phép viết riêng và có thể bắt nhầm vật cùng màu.</p></details>
         <details><summary>Nếu kết quả chưa đúng?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Thử viết rõ và chừa khoảng cách giữa các ký tự. Bạn có thể chọn dự đoán khác hoặc sửa trực tiếp ô biểu thức. Điểm mô hình không bảo đảm biểu thức đúng; hãy kiểm tra trước khi sử dụng kết quả.</p></details>
         <details><summary>Có dùng được trên điện thoại?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Bạn có thể viết trên bảng bằng ngón tay hoặc bút cảm ứng. Camera cần trình duyệt hỗ trợ truy cập camera và trang HTTPS; tốc độ tùy thiết bị.</p></details>
       </div>
     </section>
   </main>
   <footer class="site-footer"><a href="./" class="footer-wordmark">AirWrite.</a><p>Viết bằng chuyển động. Hiểu bằng thị giác máy tính.</p><a id="githubLink" href="https://github.com/Hamanhtien2004/airwrite-calculator" class="source-link"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Mã nguồn & tài liệu</a></footer>
-  <noscript><div class="noscript-message">AirWrite cần JavaScript để theo dõi bút, vẽ nét và nhận diện phép tính. Vui lòng bật JavaScript trong trình duyệt.</div></noscript>
+  <noscript><div class="noscript-message">AirWrite cần JavaScript để theo dõi bàn tay, vẽ nét và nhận diện phép tính. Vui lòng bật JavaScript trong trình duyệt.</div></noscript>
   <script type="module" src="./app.js"></script>
 </body>
 </html>

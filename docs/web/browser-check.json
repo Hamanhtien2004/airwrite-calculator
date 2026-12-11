@@ -4,28 +4,28 @@
       "expression": "25+14",
       "recognized": "25+14",
       "result": "= 39",
-      "timing": "42.9 ms",
+      "timing": "43.9 ms",
       "notice": "Đã nhận diện. Chọn dự đoán khác hoặc sửa biểu thức nếu cần."
     },
     {
       "expression": "12*8",
       "recognized": "12*8",
       "result": "= 96",
-      "timing": "25.5 ms",
+      "timing": "25.7 ms",
       "notice": "Đã nhận diện. Chọn dự đoán khác hoặc sửa biểu thức nếu cần."
     },
     {
       "expression": "9-3",
       "recognized": "9-3",
       "result": "= 6",
-      "timing": "22.2 ms",
+      "timing": "21.6 ms",
       "notice": "Đã nhận diện. Chọn dự đoán khác hoặc sửa biểu thức nếu cần."
     },
     {
       "expression": "8/2",
       "recognized": "8/2",
       "result": "= 4",
-      "timing": "23.1 ms",
+      "timing": "23.2 ms",
       "notice": "Đã nhận diện. Chọn dự đoán khác hoặc sửa biểu thức nếu cần."
     }
   ],
@@ -33,6 +33,6 @@
     "scroll": 390,
     "viewport": 390
   },
-  "camera": "22 FPS · 34.3 ms/khung",
+  "camera": "15 FPS · 37.8 ms/khung",
   "errors": []
 }

@@ -101,7 +101,7 @@ try {
     await page.locator('#expression').pressSequentially('c p');
     assert.equal(await page.inputValue('#expression'), 'c p');
     assert.equal(await darkPixels(page), before);
-    assert.equal(await page.locator('#penStatus').innerText(), 'Sẵn sàng viết');
+    assert.equal(await page.locator('#penStatus').innerText(), 'Chưa cho phép viết');
   });
 
   await check('Space/P shortcuts pause only while held and manual pause persists', async () => {
@@ -109,7 +109,7 @@ try {
     await page.keyboard.down('Space');
     assert.equal(await page.locator('#penStatus').innerText(), 'Đang nhấc bút');
     await page.keyboard.up('Space');
-    assert.equal(await page.locator('#penStatus').innerText(), 'Sẵn sàng viết');
+    assert.equal(await page.locator('#penStatus').innerText(), 'Chưa cho phép viết');
     await page.keyboard.down('p');
     assert.equal(await page.locator('#penStatus').innerText(), 'Đang nhấc bút');
     await page.keyboard.up('p');
@@ -120,7 +120,7 @@ try {
     assert.equal(await page.locator('#penStatus').innerText(), 'Đang nhấc bút');
     await page.locator('label[for="pause"]').click();
     assert.equal(await page.isChecked('#pause'), false);
-    assert.equal(await page.locator('#penStatus').innerText(), 'Sẵn sàng viết');
+    assert.equal(await page.locator('#penStatus').innerText(), 'Chưa cho phép viết');
   });
 
   await check('Keyboard activates calculate button with Enter', async () => {

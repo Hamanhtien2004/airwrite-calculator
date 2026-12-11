@@ -7,7 +7,7 @@ const context=await browser.newContext({viewport:{width:1440,height:1050},permis
 const page=await context.newPage();
 const errors=[];
 page.on('pageerror',error=>errors.push(error.message));
-page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+page.on('console',message=>{if(message.type()==='error'&&!/^INFO: Created TensorFlow Lite XNNPACK delegate for CPU\.$/.test(message.text()))errors.push(message.text());});
 await page.goto(process.argv[2]||'http://127.0.0.1:4173/',{waitUntil:'networkidle'});
 await page.waitForFunction(()=>document.querySelector('#modelStatus').textContent.includes('sẵn sàng'),null,{timeout:60000});
 const results=[];

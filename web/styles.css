@@ -112,17 +112,30 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-wi
 .math-result.error { color: var(--red); font-size: var(--text-heading); padding-block: 19px 10px; }
 .button-camera { color: #fff; background: var(--blue); padding: 10px 14px; min-height: 42px; }
 .button-camera:hover { background: var(--blue-hover); }
+.tracking-controls { padding: 0 24px 20px; }
+.tracking-controls-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 14px; }
+.tracking-controls-row label { display: grid; gap: 5px; max-width: 240px; min-width: 0; color: var(--muted); font-size: var(--text-small); }
+#trackingMode { width: 100%; min-width: 0; min-height: 42px; padding: 8px 32px 8px 11px; border: 1px solid #ced9e6; border-radius: 8px; background-color: #f9fbfd; color: var(--ink); font-size: var(--text-body); }
+.button-arm { min-height: 42px; color: var(--blue); background: #e9f0ff; padding: 10px 14px; }
+.button-arm:hover:not(:disabled) { background: #dce8ff; }
+.button-arm:disabled { cursor: not-allowed; }
+.button-arm[aria-pressed="true"] { color: var(--red); background: #fff0f1; }
+.button-arm[aria-pressed="true"]:hover { background: #ffe2e6; }
+.tracking-status { margin-top: 12px; color: var(--ink); font-size: var(--text-small); font-weight: 600; }
+.gesture-help { max-width: none; margin-top: 6px; color: var(--muted); font-size: var(--text-small); line-height: 1.65; }
 .camera-stage { position: relative; isolation: isolate; aspect-ratio: 4 / 3; background: #11283d; margin: 0 24px; border-radius: 10px; overflow: hidden; }
 #cameraVideo, #cameraOverlay { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 #cameraVideo { object-fit: contain; background: #142735; }
 #cameraVideo { transform: scaleX(-1); }
 #cameraOverlay { pointer-events: none; z-index: 1; }
+.gesture-feedback { position: absolute; z-index: 3; top: 12px; left: 12px; max-width: calc(100% - 24px); padding: 7px 10px; border-radius: 5px; background: #10283ee8; color: #fff; font-size: var(--text-body); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; pointer-events: none; }
 .camera-placeholder { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px; color: #d3e3f4; background: radial-gradient(ellipse at 50% 40%, #1d3c58 0%, #11283d 72%); }
 .camera-placeholder-icon { width: 83px; height: 83px; margin-bottom: 25px; display: grid; place-items: center; border: 1px solid #6b96b545; border-radius: 22px; background: #ffffff05; }
 .camera-placeholder-icon svg { width: 47px; height: 47px; fill: none; stroke: #94bcdd; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .camera-placeholder strong { font-weight: 550; font-size: var(--text-body); margin-bottom: 8px; color: #f1f6fc; }
 .camera-placeholder p { color: #a7bfd3; font-size: var(--text-small); line-height: 1.7; }
 .camera-meta { display: flex; justify-content: space-between; gap: 12px; padding: 13px 24px 19px; color: var(--muted); font-size: var(--text-small); }
+.command-result { display: block; margin: 0 24px 20px; color: var(--green); font-size: var(--text-body); font-weight: 600; overflow-wrap: anywhere; }
 .pen-control { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; padding: 20px 24px 23px; border-top: 1px solid var(--line); }
 .switch-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; position: relative; }
 .switch-label input { position: absolute; opacity: 0; width: 38px; height: 23px; margin: 0; }
@@ -193,7 +206,8 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
   .workspace-grid { gap: 28px; }
   .panel-heading, .recognition-section { padding-inline: 28px; }
   .trace-stage, .camera-stage { margin-inline: 28px; }
-  .canvas-toolbar, .canvas-meta, .camera-meta, .pen-control, .quick-guide, .privacy-note, .hsv-settings { padding-inline: 28px; }
+  .command-result { margin-inline: 28px; }
+  .canvas-toolbar, .canvas-meta, .camera-meta, .pen-control, .quick-guide, .privacy-note, .hsv-settings, .tracking-controls { padding-inline: 28px; }
 }
 @media (max-width: 1180px) {
   .site-header { padding-inline: 32px; gap: 44px; height: 84px; }
@@ -205,8 +219,9 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
   h1 { font-size: 34px; }
   .model-state { max-width: 220px; padding-top: 5px; }
   .workspace-grid { gap: 20px; }
-  .panel-heading, .recognition-section, .canvas-toolbar, .canvas-meta, .camera-meta, .pen-control, .quick-guide, .privacy-note, .hsv-settings { padding-inline: 20px; }
+  .panel-heading, .recognition-section, .canvas-toolbar, .canvas-meta, .camera-meta, .pen-control, .quick-guide, .privacy-note, .hsv-settings, .tracking-controls { padding-inline: 20px; }
   .trace-stage, .camera-stage { margin-inline: 20px; }
+  .command-result { margin-inline: 20px; }
   .canvas-toolbar { flex-wrap: wrap; }
   .button-recognize { flex-basis: 100%; }
   .canvas-toolbar .button-subtle, .canvas-toolbar .button-clear { flex: 1; }
@@ -294,11 +309,15 @@ details[open] > summary > .chevron { transform: rotate(180deg); }
   .camera-panel .camera-stage { width: calc(100% - 32px); }
   .button-camera { padding: 9px 10px; gap: 6px; min-height: 38px; font-size: var(--text-small); }
   .button-camera .icon { width: 17px; height: 17px; }
+  .tracking-controls { padding: 0 16px 16px; }
+  .tracking-controls-row { gap: 10px; }
+  .button-arm { padding-inline: 11px; font-size: var(--text-small); }
   .camera-placeholder { padding: 16px; }
   .camera-placeholder-icon { width: 59px; height: 59px; border-radius: 16px; margin-bottom: 16px; }
   .camera-placeholder-icon svg { width: 35px; height: 35px; }
   .camera-placeholder strong { max-width: 26ch; }
   .camera-meta { padding: 12px 16px 15px; flex-wrap: wrap; gap: 3px 12px; }
+  .command-result { margin-inline: 16px; }
   .pen-control { padding: 18px 16px; display: block; }
   .pen-status { display: block; padding-top: 10px; text-align: left; }
   .hsv-settings { padding-inline: 16px; }

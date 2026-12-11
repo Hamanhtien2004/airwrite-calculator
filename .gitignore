@@ -16,3 +16,4 @@ test-results/
 playwright-report/
 presentations/.build/
 web/public/downloads/
+web/public/hand-tracking-worker.js
