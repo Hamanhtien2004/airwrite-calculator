@@ -105,6 +105,7 @@ function initHandTracker(){
   current.onerror=event=>{if(handWorker===current)handFailure(event.message||'Lỗi bộ theo dõi');};
   current.onmessage=({data})=>{
     if(handWorker!==current)return;
+    if(data.type==='loading'){if(stream&&trackingMode==='hand'){$('trackingStatus').textContent=data.message;$('gestureFeedback').hidden=false;$('gestureFeedback').textContent=data.message;}return;}
     if(data.type==='ready'){clearTimeout(handTimer);handReady=true;if(stream&&trackingMode==='hand'){setArmed(true);$('trackingStatus').textContent='Sẵn sàng · giơ ngón trỏ vào khung hình';}updateArmButton();return;}
     if(data.type==='error'){handFailure(data.message);return;}
     if(data.type!=='hand')return;
@@ -123,7 +124,7 @@ function initHandTracker(){
     updateFrameTiming(now,data.inferenceMs);
   };
   current.postMessage({type:'init',modelUrl:new URL('models/hand_landmarker.task',base).href,wasmPath:new URL('vendor/mediapipe/',base).href});
-  handTimer=setTimeout(()=>{if(!handReady&&handWorker===current)handFailure('Quá thời gian tải mô hình');},45000);
+  handTimer=setTimeout(()=>{if(!handReady&&handWorker===current)handFailure('Tải tài nguyên quá 90 giây. Kiểm tra kết nối rồi thử lại');},90000);
 }
 function recordCameraPoint(point,now){
   if(!point){recorder.endStroke();return;}

@@ -7,9 +7,11 @@ self.onmessage = async ({data}) => {
     if (type === 'init') {
       if (initializing || landmarker) return;
       initializing = true;
+      self.postMessage({type: 'loading', message: 'Đang tải bộ theo dõi tay…'});
       importScripts(new URL('vision.js', data.wasmPath).href);
       const {FilesetResolver, HandLandmarker} = self.AirWriteVision;
       const files = await FilesetResolver.forVisionTasks(data.wasmPath);
+      self.postMessage({type: 'loading', message: 'Đang tải mô hình tay và WASM lần đầu. Vui lòng đợi…'});
       landmarker = await HandLandmarker.createFromOptions(files, {
         baseOptions: {modelAssetPath: data.modelUrl, delegate: 'CPU'},
         runningMode: 'VIDEO', numHands: 1,
