@@ -1,0 +1,732 @@
+{
+  "environment": {
+    "python": "3.9.18",
+    "torch": "2.1.2+cpu",
+    "opencv": "4.8.1"
+  },
+  "model_sha256": "6f38b7ecebc307e0401f669c1f1327d140150c9241419e273af76e0275af6230",
+  "model_validation_epoch": 4,
+  "selection": "Fixed first official test digit index per class; first seeded held-out HASY test entry per operator. No prediction-based selection or retries.",
+  "scope": "Four composed held-out handwriting examples and four vector smoke examples. Not an accuracy estimate, not camera handwriting, not writer-disjoint.",
+  "confidence_scope": "Uncalibrated model softmax scores; expression score is a product of character scores.",
+  "seed": 42,
+  "operator_test_fingerprint": "0e5c9308d2886b313187ff46b220c626de8aa245fb7a8e7d076ebe676892c08a",
+  "direct_source_symbol_classification": [
+    {
+      "expected": "*",
+      "source": {
+        "dataset": "HASYv2, held-out test split",
+        "path": "data\\hasyv2\\hasy-data\\v2-75707.png",
+        "sha256": "455758868ca9d6479268dceed24284666ebd0fd0aa81c668a61164783ff8efb3",
+        "selection": "first sample of this class in seeded test-split order"
+      },
+      "prediction": "*",
+      "score": 0.9974969029426575,
+      "matches": true
+    },
+    {
+      "expected": "+",
+      "source": {
+        "dataset": "HASYv2, held-out test split",
+        "path": "data\\hasyv2\\hasy-data\\v2-66668.png",
+        "sha256": "920bb103ee1f1bdd927a31020ff1e054f712766c91d2e3ecee748bd3940300e7",
+        "selection": "first sample of this class in seeded test-split order"
+      },
+      "prediction": "+",
+      "score": 1.0,
+      "matches": true
+    },
+    {
+      "expected": "-",
+      "source": {
+        "dataset": "HASYv2, held-out test split",
+        "path": "data\\hasyv2\\hasy-data\\v2-66528.png",
+        "sha256": "57e5662804709ddeb5eb43d44ce995bf49855914ad76166ac06856187373e46c",
+        "selection": "first sample of this class in seeded test-split order"
+      },
+      "prediction": "-",
+      "score": 0.9999998807907104,
+      "matches": true
+    },
+    {
+      "expected": "/",
+      "source": {
+        "dataset": "HASYv2, held-out test split",
+        "path": "data\\hasyv2\\hasy-data\\v2-134466.png",
+        "sha256": "9b11773ffb65ab516f80b3c94fec186b518cf47281c608404c552278dcf12dae",
+        "selection": "first sample of this class in seeded test-split order"
+      },
+      "prediction": "/",
+      "score": 0.9876105785369873,
+      "matches": true
+    },
+    {
+      "expected": "1",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 7,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "1",
+      "score": 0.9892401695251465,
+      "matches": true
+    },
+    {
+      "expected": "2",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 4,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "2",
+      "score": 1.0,
+      "matches": true
+    },
+    {
+      "expected": "3",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 6,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "3",
+      "score": 0.9999984502792358,
+      "matches": true
+    },
+    {
+      "expected": "4",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 11,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "4",
+      "score": 0.9995298385620117,
+      "matches": true
+    },
+    {
+      "expected": "5",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 20,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "5",
+      "score": 0.9917986392974854,
+      "matches": true
+    },
+    {
+      "expected": "8",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 14,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "8",
+      "score": 0.9878580570220947,
+      "matches": true
+    },
+    {
+      "expected": "9",
+      "source": {
+        "dataset": "EMNIST Digits, official test",
+        "index": 1,
+        "orientation": "transpose raw tensor",
+        "selection": "first index with this label in official test order"
+      },
+      "prediction": "9",
+      "score": 0.9999560117721558,
+      "matches": true
+    }
+  ],
+  "composited_heldout_handwriting": [
+    {
+      "expected_expression": "25+14",
+      "expected_result": "39",
+      "segmented_characters": 5,
+      "expected_characters": 5,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          80,
+          202,
+          80,
+          76
+        ],
+        [
+          180,
+          208,
+          80,
+          65
+        ],
+        [
+          280,
+          200,
+          80,
+          80
+        ],
+        [
+          406,
+          200,
+          29,
+          80
+        ],
+        [
+          488,
+          200,
+          65,
+          80
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "2",
+          "score": 1.0
+        },
+        {
+          "prediction": "5",
+          "score": 0.9642635583877563
+        },
+        {
+          "prediction": "+",
+          "score": 1.0
+        },
+        {
+          "prediction": "1",
+          "score": 0.9968791007995605
+        },
+        {
+          "prediction": "4",
+          "score": 0.9994009733200073
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "25+14",
+          "confidence": 0.9606783721138937
+        },
+        {
+          "expression": "29+14",
+          "confidence": 0.016594283771518146
+        },
+        {
+          "expression": "25+/4",
+          "confidence": 0.002598571659172599
+        }
+      ],
+      "recognized_expression": "25+14",
+      "expression_matches": true,
+      "calculated_result": "39",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 4.2967,
+        "p95_ms": 6.9475,
+        "max_ms": 7.3849
+      }
+    },
+    {
+      "expected_expression": "12*8",
+      "expected_result": "96",
+      "segmented_characters": 4,
+      "expected_characters": 4,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          156,
+          200,
+          29,
+          80
+        ],
+        [
+          230,
+          202,
+          80,
+          76
+        ],
+        [
+          339,
+          200,
+          62,
+          80
+        ],
+        [
+          448,
+          200,
+          44,
+          80
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "1",
+          "score": 0.9968791007995605
+        },
+        {
+          "prediction": "2",
+          "score": 1.0
+        },
+        {
+          "prediction": "*",
+          "score": 0.9969243407249451
+        },
+        {
+          "prediction": "8",
+          "score": 0.9920220375061035
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "12*8",
+          "confidence": 0.9858844371852438
+        },
+        {
+          "expression": "12*3",
+          "confidence": 0.004353833443901512
+        },
+        {
+          "expression": "/2*8",
+          "confidence": 0.0026667524033581295
+        }
+      ],
+      "recognized_expression": "12*8",
+      "expression_matches": true,
+      "calculated_result": "96",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 3.7304,
+        "p95_ms": 5.104,
+        "max_ms": 7.0142
+      }
+    },
+    {
+      "expected_expression": "9-3",
+      "expected_result": "6",
+      "segmented_characters": 3,
+      "expected_characters": 3,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          204,
+          200,
+          33,
+          80
+        ],
+        [
+          280,
+          236,
+          80,
+          8
+        ],
+        [
+          391,
+          200,
+          58,
+          80
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "9",
+          "score": 0.9999593496322632
+        },
+        {
+          "prediction": "-",
+          "score": 0.9999998807907104
+        },
+        {
+          "prediction": "3",
+          "score": 0.999998927116394
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "9-3",
+          "confidence": 0.9999581575879546
+        },
+        {
+          "expression": "4-3",
+          "confidence": 2.069779736389466e-05
+        },
+        {
+          "expression": "9-7",
+          "confidence": 8.845738383835665e-07
+        }
+      ],
+      "recognized_expression": "9-3",
+      "expression_matches": true,
+      "calculated_result": "6",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 2.9571,
+        "p95_ms": 4.0504,
+        "max_ms": 4.8117
+      }
+    },
+    {
+      "expected_expression": "8/2",
+      "expected_result": "4",
+      "segmented_characters": 3,
+      "expected_characters": 3,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          198,
+          200,
+          44,
+          80
+        ],
+        [
+          296,
+          200,
+          48,
+          80
+        ],
+        [
+          380,
+          202,
+          80,
+          76
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "8",
+          "score": 0.9920220375061035
+        },
+        {
+          "prediction": "/",
+          "score": 0.9887810945510864
+        },
+        {
+          "prediction": "2",
+          "score": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "8/2",
+          "confidence": 0.980892636064084
+        },
+        {
+          "expression": "812",
+          "confidence": 0.011128062721760928
+        },
+        {
+          "expression": "3/2",
+          "confidence": 0.004331788800688904
+        }
+      ],
+      "recognized_expression": "8/2",
+      "expression_matches": true,
+      "calculated_result": "4",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 3.0921,
+        "p95_ms": 4.861,
+        "max_ms": 5.2706
+      }
+    }
+  ],
+  "synthetic_vector_smoke": [
+    {
+      "expected_expression": "25+14",
+      "expected_result": "39",
+      "segmented_characters": 5,
+      "expected_characters": 5,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          86,
+          186,
+          69,
+          109
+        ],
+        [
+          186,
+          186,
+          69,
+          109
+        ],
+        [
+          286,
+          201,
+          69,
+          79
+        ],
+        [
+          398,
+          186,
+          45,
+          110
+        ],
+        [
+          486,
+          186,
+          69,
+          109
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "2",
+          "score": 0.9999997615814209
+        },
+        {
+          "prediction": "5",
+          "score": 1.0
+        },
+        {
+          "prediction": "+",
+          "score": 1.0
+        },
+        {
+          "prediction": "1",
+          "score": 0.9511778950691223
+        },
+        {
+          "prediction": "4",
+          "score": 0.9999949932098389
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "25+14",
+          "confidence": 0.951172905943649
+        },
+        {
+          "expression": "25+/4",
+          "confidence": 0.04768555931149273
+        },
+        {
+          "expression": "25+19",
+          "confidence": 3.3708047830033213e-06
+        }
+      ],
+      "recognized_expression": "25+14",
+      "expression_matches": true,
+      "calculated_result": "39",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 4.9693,
+        "p95_ms": 6.4662,
+        "max_ms": 6.9233
+      }
+    },
+    {
+      "expected_expression": "12*8",
+      "expected_result": "96",
+      "segmented_characters": 4,
+      "expected_characters": 4,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          148,
+          186,
+          45,
+          110
+        ],
+        [
+          236,
+          186,
+          69,
+          109
+        ],
+        [
+          336,
+          201,
+          69,
+          79
+        ],
+        [
+          436,
+          186,
+          69,
+          109
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "1",
+          "score": 0.9511778950691223
+        },
+        {
+          "prediction": "2",
+          "score": 0.9999997615814209
+        },
+        {
+          "prediction": "*",
+          "score": 1.0
+        },
+        {
+          "prediction": "8",
+          "score": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "12*8",
+          "confidence": 0.9511776682906401
+        },
+        {
+          "expression": "/2*8",
+          "confidence": 0.0476857980642773
+        },
+        {
+          "expression": "17*8",
+          "confidence": 1.271002075945913e-07
+        }
+      ],
+      "recognized_expression": "12*8",
+      "expression_matches": true,
+      "calculated_result": "96",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 4.0488,
+        "p95_ms": 4.942,
+        "max_ms": 5.0938
+      }
+    },
+    {
+      "expected_expression": "9-3",
+      "expected_result": "6",
+      "segmented_characters": 3,
+      "expected_characters": 3,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          186,
+          186,
+          69,
+          109
+        ],
+        [
+          286,
+          236,
+          69,
+          9
+        ],
+        [
+          386,
+          186,
+          69,
+          109
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "9",
+          "score": 0.9999498128890991
+        },
+        {
+          "prediction": "-",
+          "score": 1.0
+        },
+        {
+          "prediction": "3",
+          "score": 1.0
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "9-3",
+          "confidence": 0.9999498128890991
+        },
+        {
+          "expression": "8-3",
+          "confidence": 4.726965198642572e-05
+        },
+        {
+          "expression": "9-5",
+          "confidence": 4.096599776998043e-08
+        }
+      ],
+      "recognized_expression": "9-3",
+      "expression_matches": true,
+      "calculated_result": "6",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 3.2529,
+        "p95_ms": 4.1412,
+        "max_ms": 5.2093
+      }
+    },
+    {
+      "expected_expression": "8/2",
+      "expected_result": "4",
+      "segmented_characters": 3,
+      "expected_characters": 3,
+      "segmentation_count_matches": true,
+      "segment_boxes_xywh": [
+        [
+          186,
+          186,
+          69,
+          109
+        ],
+        [
+          292,
+          186,
+          57,
+          109
+        ],
+        [
+          386,
+          186,
+          69,
+          109
+        ]
+      ],
+      "per_segment_classification": [
+        {
+          "prediction": "8",
+          "score": 1.0
+        },
+        {
+          "prediction": "/",
+          "score": 0.9946600794792175
+        },
+        {
+          "prediction": "2",
+          "score": 0.9999997615814209
+        }
+      ],
+      "predictions": [
+        {
+          "expression": "8/2",
+          "confidence": 0.9946598423337747
+        },
+        {
+          "expression": "812",
+          "confidence": 0.005339393516178183
+        },
+        {
+          "expression": "8/7",
+          "confidence": 1.3291047157763696e-07
+        }
+      ],
+      "recognized_expression": "8/2",
+      "expression_matches": true,
+      "calculated_result": "4",
+      "result_matches": true,
+      "latency_segmentation_cnn_beam_ast": {
+        "runs": 30,
+        "p50_ms": 3.6869,
+        "p95_ms": 4.8282,
+        "max_ms": 5.0324
+      }
+    }
+  ]
+}

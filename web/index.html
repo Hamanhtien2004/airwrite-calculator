@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#175de5">
+  <meta name="description" content="Viết phép tính trong không gian bằng bút xanh, nhận diện nét viết và tính kết quả ngay trong trình duyệt.">
+  <title>AirWrite | Viết trong không gian, tính ngay trên web</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-camera" viewBox="0 0 24 24"><path d="M14.5 7 20 4.5v15L14.5 17M5 5.5h7a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 16V8A2.5 2.5 0 0 1 5 5.5Z"/></symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24"><path d="m15.5 4.5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20ZM12 20h8"/></symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24"><path d="m12 3 2.7 6.3L21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7L12 3Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h10a7 7 0 0 1 0 14"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5V10ZM12 14v3"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2m12 5v-3.9c0-1.1-.4-1.9-.9-2.3 3-.3 6-1.5 6-6.7A5.2 5.2 0 0 0 18.7 5c.1-.4.6-2-.2-4 0 0-1.1-.4-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1 4.9 1.4 4.9 1.4c-.8 2-.3 3.6-.2 4A5.3 5.3 0 0 0 3.3 9c0 5.2 3 6.4 6 6.7-.4.3-.8 1-.9 1.9V22"/></symbol>
+  </svg>
+  <a class="skip-link" href="#workspace">Đến bảng viết</a>
+  <header class="site-header">
+    <a class="wordmark" href="./" aria-label="AirWrite, trang chính"><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 30 19.8 7 33 30M12.5 21h15M8 33c7-7 16 7 25-3"/></svg>AirWrite<span class="brand-period">.</span></a>
+    <nav aria-label="Điều hướng chính"><a class="nav-current" href="#workspace" aria-current="page">Bảng viết</a><a href="#how-to">Cách sử dụng</a><a href="#about">Về AirWrite</a></nav>
+    <p class="header-note">Một đầu bút xanh. Một phép tính mới.</p>
+  </header>
+  <main id="workspace" class="app-shell">
+    <div class="workspace-intro">
+      <div><h1>Viết trong không gian.<br class="mobile-break"> Tính ngay trên web.</h1><p>Đưa đầu bút xanh trước camera, hoặc viết bằng chuột trên bảng bên dưới.</p></div>
+      <div class="model-state"><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span id="modelStatus" role="status">Đang chuẩn bị bộ nhận diện…</span></div>
+    </div>
+    <div class="workspace-grid">
+      <section class="writing-panel panel" aria-labelledby="writing-title">
+        <div class="panel-heading"><h2 id="writing-title">Bảng nét viết</h2><button id="save" class="icon-button" type="button" title="Lưu nét viết PNG" aria-label="Lưu nét viết dưới dạng PNG"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></button></div>
+        <div class="trace-stage">
+          <canvas id="traceCanvas" width="640" height="480" tabindex="0" aria-label="Bảng viết phép tính. Kéo chuột hoặc dùng bút cảm ứng để viết.">Trình duyệt của bạn cần hỗ trợ canvas để viết.</canvas>
+          <div id="traceEmpty" class="trace-empty" aria-hidden="true"><svg class="empty-pen" viewBox="0 0 64 64"><path d="m41 13 10 10M10 54l12-3 31-31a7.1 7.1 0 0 0-10-10L12 41l-2 13ZM34 54h20"/></svg><strong>Phép tính bắt đầu từ một nét viết</strong><span>Viết số và các dấu +, −, ×, ÷ tại đây</span></div>
+        </div>
+        <div class="canvas-toolbar">
+          <button id="recognize" class="button button-recognize" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#icon-spark"/></svg><span>Nhận diện & tính</span><kbd aria-hidden="true">↵</kbd></button>
+          <button id="undo" class="button button-subtle" type="button" title="Hoàn tác nét gần nhất (Ctrl+Z)"><svg class="icon" aria-hidden="true"><use href="#icon-undo"/></svg><span>Hoàn tác</span></button>
+          <button id="clear" class="button button-clear" type="button" title="Xóa bảng (C)"><svg class="icon" aria-hidden="true"><use href="#icon-trash"/></svg><span>Xóa</span></button>
+        </div>
+        <div class="canvas-meta"><label class="example-control" for="exampleSelect">Thử nhanh <select id="exampleSelect"><option value="">Chọn phép tính mẫu</option><option value="25+14">25 + 14</option><option value="12*8">12 × 8</option><option value="9-3">9 − 3</option><option value="8/2">8 ÷ 2</option></select></label><span id="inferenceTiming" class="timing"></span></div>
+        <section class="recognition-section" aria-labelledby="recognition-title">
+          <div class="section-heading"><h2 id="recognition-title">Từ nét viết đến kết quả</h2><span class="quiet-label">Chọn một dự đoán để tính</span></div>
+          <div id="predictions" class="predictions" role="list" aria-label="Các dự đoán biểu thức"><p class="prediction-empty">Các biểu thức dự đoán sẽ xuất hiện sau khi nhận diện.</p></div>
+          <p class="score-note">Điểm nhận diện chưa phải xác suất biểu thức đúng.</p>
+          <form id="calculationForm" class="calculation-form">
+            <label for="expression">Biểu thức của bạn <span>Có thể sửa trực tiếp</span></label>
+            <div class="expression-row"><input id="expression" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: 25 + 14" aria-describedby="expressionHelp" maxlength="128"><button id="calculate" class="button button-calculate" type="submit">Tính <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button></div>
+            <p id="expressionHelp" class="visually-hidden">Hỗ trợ cộng, trừ, nhân, chia, số thập phân và dấu ngoặc khi nhập bằng bàn phím.</p>
+            <output id="result" class="math-result" for="expression" aria-live="polite">= <span class="result-placeholder">?</span></output>
+          </form>
+        </section>
+      </section>
+      <section class="camera-panel panel" aria-labelledby="camera-title">
+        <div class="panel-heading"><h2 id="camera-title">Camera của bạn</h2><button id="startCamera" class="button button-camera" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg><span>Bật camera</span></button></div>
+        <div id="cameraFrame" class="camera-stage">
+          <video id="cameraVideo" autoplay muted playsinline aria-label="Camera trực tiếp được lật gương"></video>
+          <canvas id="cameraOverlay" width="640" height="480" aria-hidden="true"></canvas>
+          <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-placeholder-icon"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="7" y="15" width="28" height="26" rx="6"/><path d="m35 22 14-7v27l-14-7M14 9h14"/></svg></div><strong>Mở camera, đưa ý tưởng vào không gian</strong><p>Dùng đầu bút hoặc nắp bút màu xanh dương<br>để viết trước camera.</p></div>
+        </div>
+        <div class="camera-meta"><span id="cameraStatus" role="status">Camera đang tắt</span><span id="frameTiming" class="timing"></span></div>
+        <div class="pen-control"><div><label class="switch-label" for="pause"><input id="pause" type="checkbox" role="switch"><span class="switch-track" aria-hidden="true"></span><span id="pauseLabel">Nhấc bút / tạm dừng</span></label><p>Giữ <kbd>Space</kbd> hoặc <kbd>P</kbd> khi chuyển nét.<br>Che bút hơn 0,35 giây cũng sẽ ngắt nét.</p></div><span id="penStatus" class="pen-status" role="status">Chưa thấy bút</span></div>
+        <details class="hsv-settings" id="hsvSettings">
+          <summary><span><svg class="icon" aria-hidden="true"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>Hiệu chỉnh màu bút</span><svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary>
+          <p class="settings-description">Điều chỉnh khi bút khó được nhận ra hoặc camera bắt nhầm vật màu xanh.</p>
+          <div class="hsv-grid">
+            <span aria-hidden="true"></span><span class="hsv-column-label">Ngưỡng thấp</span><span class="hsv-column-label">Ngưỡng cao</span>
+            <span class="hsv-label">Sắc độ <span>H</span></span><div class="slider-value"><input id="hMin" type="range" min="0" max="179" value="95" aria-label="Sắc độ thấp"><output id="hMinValue" for="hMin">95</output></div><div class="slider-value"><input id="hMax" type="range" min="0" max="179" value="130" aria-label="Sắc độ cao"><output id="hMaxValue" for="hMax">130</output></div>
+            <span class="hsv-label">Độ bão hòa <span>S</span></span><div class="slider-value"><input id="sMin" type="range" min="0" max="255" value="120" aria-label="Độ bão hòa thấp"><output id="sMinValue" for="sMin">120</output></div><div class="slider-value"><input id="sMax" type="range" min="0" max="255" value="255" aria-label="Độ bão hòa cao"><output id="sMaxValue" for="sMax">255</output></div>
+            <span class="hsv-label">Độ sáng <span>V</span></span><div class="slider-value"><input id="vMin" type="range" min="0" max="255" value="70" aria-label="Độ sáng thấp"><output id="vMinValue" for="vMin">70</output></div><div class="slider-value"><input id="vMax" type="range" min="0" max="255" value="255" aria-label="Độ sáng cao"><output id="vMaxValue" for="vMax">255</output></div>
+          </div>
+          <div class="settings-footer"><label class="checkbox-label" for="showMask"><input id="showMask" type="checkbox">Xem mặt nạ màu</label><button id="resetHsv" type="button" class="text-button">Khôi phục mặc định</button></div>
+        </details>
+        <div class="quick-guide"><h2>Để nét viết rõ hơn</h2><ul><li>Dùng nền phòng ít đồ vật màu xanh.</li><li>Viết to, từ trái sang phải và cách các ký tự.</li><li>Nhấc bút khi chuyển sang nét hoặc số mới.</li></ul></div>
+        <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#icon-lock"/></svg><span>Camera và nét viết được xử lý trên thiết bị của bạn, không gửi lên máy chủ.</span></p>
+      </section>
+    </div>
+    <div class="app-notice" role="status" aria-live="polite"><span class="notice-mark" aria-hidden="true">i</span><p id="notice">Bắt đầu bằng một phép tính mẫu, vẽ trên bảng hoặc bật camera để viết bằng bút xanh.</p></div>
+    <section id="how-to" class="how-to-section" aria-labelledby="how-to-title">
+      <div class="how-to-title"><h2 id="how-to-title">Từ không gian<br> đến đáp án.</h2><p>Không cần cài ứng dụng. Mở trình duyệt và bắt đầu viết.</p></div>
+      <ol class="steps-list"><li><span class="step-number">1</span><div><h3>Đưa bút xanh vào khung hình</h3><p>Bật camera và cho phép truy cập. Nét viết xuất hiện đồng thời trên camera và bảng trắng.</p></div></li><li><span class="step-number">2</span><div><h3>Viết và ngắt nét</h3><p>Viết các số cùng dấu +, −, ×, ÷. Giữ Space hoặc P khi di chuyển sang nét tiếp theo.</p></div></li><li><span class="step-number">3</span><div><h3>Nhận diện, kiểm tra, tính</h3><p>Nhấn Enter để nhận diện. Chọn dự đoán hoặc sửa biểu thức trước khi tính kết quả.</p></div></li></ol>
+    </section>
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div><h2 id="about-title">Một bảng viết nhỏ.<br> Một cách tương tác khác.</h2><p>AirWrite kết hợp theo dõi màu bút, nhận diện chữ viết tay và bộ tính toán an toàn. Phù hợp để thử nghiệm thị giác máy tính, học toán và trình diễn tương tác với camera.</p><div class="presentation-links"><a href="./downloads/AirWrite_Gioi_Thieu_San_Pham.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Thuyết trình sản phẩm</a><a href="./downloads/AirWrite_Cong_Nghe_Thuat_Toan.pptx" download><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>Công nghệ & thuật toán</a></div></div>
+      <div class="about-notes">
+        <details><summary>Mô hình nhận diện những gì?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Mô hình nhận diện 14 lớp: các chữ số từ 0 đến 9 và bốn dấu +, −, ×, ÷. Khi nhập bằng bàn phím, bộ tính còn hỗ trợ số thập phân, số âm và dấu ngoặc.</p></details>
+        <details><summary>Nếu kết quả chưa đúng?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Thử viết rõ và chừa khoảng cách giữa các ký tự. Bạn có thể chọn dự đoán khác hoặc sửa trực tiếp ô biểu thức. Điểm mô hình không bảo đảm biểu thức đúng; hãy kiểm tra trước khi sử dụng kết quả.</p></details>
+        <details><summary>Có dùng được trên điện thoại?<svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron"/></svg></summary><p>Bạn có thể viết trên bảng bằng ngón tay hoặc bút cảm ứng. Camera cần trình duyệt hỗ trợ truy cập camera và trang HTTPS; tốc độ tùy thiết bị.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="./" class="footer-wordmark">AirWrite.</a><p>Viết bằng chuyển động. Hiểu bằng thị giác máy tính.</p><a id="githubLink" href="https://github.com/Hamanhtien2004/airwrite-calculator" class="source-link"><svg class="icon" aria-hidden="true"><use href="#icon-github"/></svg>Mã nguồn & tài liệu</a></footer>
+  <noscript><div class="noscript-message">AirWrite cần JavaScript để theo dõi bút, vẽ nét và nhận diện phép tính. Vui lòng bật JavaScript trong trình duyệt.</div></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

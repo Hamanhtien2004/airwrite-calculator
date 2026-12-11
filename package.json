@@ -1,0 +1,19 @@
+{
+  "name": "airwrite-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite web --host 127.0.0.1",
+    "build": "node tools/prepare_web.mjs && vite build web --base=./ --outDir ../dist --emptyOutDir",
+    "preview": "vite preview web --host 127.0.0.1 --outDir ../dist",
+    "test:web": "node --test web/tests/*.test.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.20.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "vite": "6.4.6"
+  }
+}

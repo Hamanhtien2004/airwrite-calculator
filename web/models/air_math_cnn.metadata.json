@@ -1,0 +1,33 @@
+{
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "input_name": "images",
+  "output_name": "logits",
+  "input_shape": [
+    "N",
+    1,
+    28,
+    28
+  ],
+  "checkpoint_sha256": "6f38b7ecebc307e0401f669c1f1327d140150c9241419e273af76e0275af6230",
+  "onnx_sha256": "c5d28ce57a94abbe0a6f70afe1dfc6375af88505e88fff5ae5dbdf0de9d751a8",
+  "opset": 17,
+  "source_test_accuracy": 0.9889606833457947,
+  "source_test_scope": "Official EMNIST test plus sample-disjoint held-out handwritten operators; not writer-disjoint",
+  "max_logit_abs_error_vs_pytorch": 7.62939453125e-06,
+  "note": "Desktop character accuracy is not a browser-camera expression accuracy measurement."
+}

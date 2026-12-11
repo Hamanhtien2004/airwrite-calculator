@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "python": "3.9.18",
+    "opencv": "4.8.1",
+    "numpy": "1.23.5",
+    "pillow": "10.1.0",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel"
+  },
+  "tracking": {
+    "source": "D:\\vẽ trong khooomg gian\\1796990667685_788978932788723373_7803180202880868628.mp4",
+    "measured_frames": 300,
+    "warmup_frames": 30,
+    "processing_resolution": [
+      640,
+      480
+    ],
+    "thumbnail_bounds": [
+      572,
+      420
+    ],
+    "marker_detected_frames": 270,
+    "recorded_strokes": 1,
+    "tracker_stroke_canvas": {
+      "mean_ms": 3.9525,
+      "p50_ms": 3.8943,
+      "p95_ms": 5.0038,
+      "max_ms": 5.9648
+    },
+    "pil_display_preparation": {
+      "mean_ms": 11.2527,
+      "p50_ms": 10.918,
+      "p95_ms": 13.9767,
+      "max_ms": 18.0199
+    },
+    "headless_pipeline_total": {
+      "mean_ms": 15.2052,
+      "p50_ms": 14.9237,
+      "p95_ms": 18.5702,
+      "max_ms": 22.2478
+    },
+    "source_read_or_generation": {
+      "mean_ms": 2.4247,
+      "p50_ms": 2.3138,
+      "p95_ms": 3.1697,
+      "max_ms": 4.7481
+    },
+    "processing_throughput_frames_per_second": 65.77,
+    "benchmark_wall_seconds_including_warmup_and_reads": 5.9672,
+    "headless_p95_below_30ms": true,
+    "scope": "CPU pipeline including PIL thumbnails; excludes Tk painting, camera exposure and transport. Throughput is not camera FPS."
+  }
+}

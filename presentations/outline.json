@@ -1,0 +1,174 @@
+[
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 1,
+    "title": "Viết trong không gian\nvà tính toán"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 2,
+    "title": "Một đầu bút xanh thành bảng viết số",
+    "subtitle": "AirWrite ghi lại quỹ đạo, nhận diện biểu thức rồi hiển thị kết quả"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 3,
+    "title": "Viết, nhấc bút rồi nhận kết quả",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 4,
+    "title": "Một màn hình cho toàn bộ thao tác",
+    "subtitle": "Bảng nét viết, camera và kết quả nằm trong cùng một không gian làm việc"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 5,
+    "title": "Ngắt nét để viết được nhiều ký tự",
+    "subtitle": "Dấu cộng và dấu chia cần nhiều nét riêng nhưng vẫn thuộc cùng một ký tự"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 6,
+    "title": "Nhận diện có thể kiểm tra và sửa",
+    "subtitle": "Người dùng chọn dự đoán phù hợp hoặc sửa trực tiếp biểu thức trước khi tính"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 7,
+    "title": "Mô hình đạt 98,90% trên tập test ký tự",
+    "subtitle": "Kết quả đo trên 40.401 mẫu độc lập sau khi chọn checkpoint bằng validation"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 8,
+    "title": "Các biểu thức mẫu đã chạy đúng",
+    "subtitle": "Ví dụ cố định kiểm tra toàn bộ luồng phân tách, nhận diện và tính toán"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 9,
+    "title": "Dữ liệu camera ở trong trình duyệt",
+    "subtitle": "GitHub Pages cung cấp tệp ứng dụng, còn máy người dùng xử lý khung hình"
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 10,
+    "title": "Dùng bản web hoặc ứng dụng desktop",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Giới thiệu sản phẩm",
+    "slide": 11,
+    "title": "Bắt đầu với hai phép tính quen thuộc",
+    "subtitle": "Mở trang, cấp quyền camera rồi thử 25+14 và 12×8"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 1,
+    "title": "Công nghệ\nvà thuật toán"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 2,
+    "title": "Nội dung kỹ thuật",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 3,
+    "title": "Hai môi trường dùng chung mô hình CNN",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 4,
+    "title": "Năm bước xử lý một biểu thức",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 5,
+    "title": "HSV tách bút xanh khỏi khung hình",
+    "subtitle": "Sau lọc màu, morphology loại nhiễu trước khi chọn contour hợp lệ"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 6,
+    "title": "EMA làm mượt và ngắt nét đúng lúc",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 7,
+    "title": "Gộp nét rời bằng chồng lấn ngang",
+    "subtitle": "Connected components riêng lẻ sẽ tách dấu chia thành ba thành phần"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 8,
+    "title": "Chuẩn hóa về 28 × 28 không méo nét",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 9,
+    "title": "CNN phân loại 14 lớp ký tự",
+    "subtitle": "Đầu vào N×1×28×28, đầu ra logits cho 0–9, +, −, *, /"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 10,
+    "title": "Dữ liệu train, validation và test tách riêng",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 11,
+    "title": "Huấn luyện cân bằng lớp và tăng cường nét",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 12,
+    "title": "Beam search tìm ba chuỗi có điểm cao nhất",
+    "subtitle": "Mỗi vị trí giữ hai lớp tốt nhất. Điểm chuỗi là tích điểm từng ký tự"
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 13,
+    "title": "Bộ tính chỉ chấp nhận cú pháp cho phép",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 14,
+    "title": "ONNX đưa trọng số sang trình duyệt",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 15,
+    "title": "GitHub Pages phục vụ ứng dụng tĩnh qua HTTPS",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 16,
+    "title": "Đánh giá cần tách chất lượng và tốc độ",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 17,
+    "title": "Các giới hạn quyết định cách dùng",
+    "subtitle": ""
+  },
+  {
+    "deck": "AirWrite: Công nghệ và thuật toán",
+    "slide": 18,
+    "title": "Kiểm thử và tái lập kết quả",
+    "subtitle": ""
+  }
+]

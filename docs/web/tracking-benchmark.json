@@ -1,0 +1,78 @@
+{
+  "browser": "158.0.8127.108",
+  "scope": "Headless Chrome CPU tracker only; excludes camera, video decoding, canvas rendering. Both versions reuse buffers to isolate kernel speed.",
+  "results": [
+    {
+      "kind": "empty",
+      "version": "previous-kernel",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": null,
+      "medianMs": 43.80000000074506,
+      "p95Ms": 45.899999998509884,
+      "meanMs": 43.984999999962746
+    },
+    {
+      "kind": "empty",
+      "version": "optimized",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": null,
+      "medianMs": 12.399999998509884,
+      "p95Ms": 12.899999998509884,
+      "meanMs": 12.384999999962748
+    },
+    {
+      "kind": "marker",
+      "version": "previous-kernel",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": [
+        316,
+        236
+      ],
+      "medianMs": 46,
+      "p95Ms": 58.900000002235174,
+      "meanMs": 47.79000000003725
+    },
+    {
+      "kind": "marker",
+      "version": "optimized",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": [
+        316,
+        236
+      ],
+      "medianMs": 14.199999999254942,
+      "p95Ms": 20.300000000745058,
+      "meanMs": 14.375
+    },
+    {
+      "kind": "blue-background",
+      "version": "previous-kernel",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": null,
+      "medianMs": 72.60000000149012,
+      "p95Ms": 102.30000000074506,
+      "meanMs": 73.510000000149
+    },
+    {
+      "kind": "blue-background",
+      "version": "optimized",
+      "width": 640,
+      "height": 480,
+      "samples": 20,
+      "point": null,
+      "medianMs": 25,
+      "p95Ms": 33,
+      "meanMs": 25.4
+    }
+  ]
+}

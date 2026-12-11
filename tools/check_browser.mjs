@@ -1,0 +1,37 @@
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+const outputDirectory=process.argv[3]||'docs/web';
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});
+const context=await browser.newContext({viewport:{width:1440,height:1050},permissions:['camera']});
+const page=await context.newPage();
+const errors=[];
+page.on('pageerror',error=>errors.push(error.message));
+page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+await page.goto(process.argv[2]||'http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+await page.waitForFunction(()=>document.querySelector('#modelStatus').textContent.includes('sẵn sàng'),null,{timeout:60000});
+const results=[];
+for(const expression of ['25+14','12*8','9-3','8/2']){
+  await page.selectOption('#exampleSelect',expression);
+  await page.click('#recognize');
+  await page.waitForFunction(()=>!document.querySelector('#recognize').disabled,null,{timeout:30000});
+  results.push({expression,recognized:await page.inputValue('#expression'),result:await page.locator('#result').innerText(),timing:await page.locator('#inferenceTiming').innerText(),notice:await page.locator('#notice').innerText()});
+}
+await mkdir(outputDirectory,{recursive:true});
+await page.selectOption('#exampleSelect','25+14');await page.click('#recognize');await page.waitForFunction(()=>!document.querySelector('#recognize').disabled);
+await page.screenshot({path:path.join(outputDirectory,'desktop.png'),fullPage:true});
+await page.setViewportSize({width:390,height:844});
+await page.screenshot({path:path.join(outputDirectory,'mobile.png'),fullPage:true});
+const overflow=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
+await page.setViewportSize({width:1440,height:1050});
+await page.click('#startCamera');
+await page.waitForFunction(()=>document.querySelector('#cameraStatus').textContent.includes('kết nối'),null,{timeout:10000});
+await page.waitForFunction(()=>/[1-9][0-9]* FPS/.test(document.querySelector('#frameTiming').textContent),null,{timeout:15000});
+const camera=await page.locator('#frameTiming').innerText();
+await page.click('#startCamera');
+const report={results,overflow,camera,errors};
+await writeFile(path.join(outputDirectory,'browser-check.json'),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));
+await browser.close();
+const expectedResults={'25+14':'= 39','12*8':'= 96','9-3':'= 6','8/2':'= 4'};
+if(errors.length||overflow.scroll>overflow.viewport||results.some(r=>r.expression!==r.recognized||r.result!==expectedResults[r.expression]))process.exitCode=1;
