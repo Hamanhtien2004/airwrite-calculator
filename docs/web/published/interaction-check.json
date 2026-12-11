@@ -1,0 +1,73 @@
+{
+  "url": "https://hamanhtien2004.github.io/airwrite-calculator/",
+  "checks": [
+    {
+      "name": "Empty board gives a useful recognition message",
+      "passed": true
+    },
+    {
+      "name": "Calculator accepts parentheses, decimals, unary minus and operator variants",
+      "passed": true,
+      "detail": {
+        "cases": 6
+      }
+    },
+    {
+      "name": "Calculator rejects executable text and handles empty, malformed and division by zero",
+      "passed": true,
+      "detail": {
+        "cases": 5
+      }
+    },
+    {
+      "name": "Pointer drawing, button undo, Ctrl+Z and clear restore canvas state",
+      "passed": true
+    },
+    {
+      "name": "Typing C, P and Space in expression leaves drawing and pen mode intact",
+      "passed": true
+    },
+    {
+      "name": "Space/P shortcuts pause only while held and manual pause persists",
+      "passed": true
+    },
+    {
+      "name": "Keyboard activates calculate button with Enter",
+      "passed": true
+    },
+    {
+      "name": "Keyboard activates clear button with Space",
+      "passed": true
+    },
+    {
+      "name": "Real model produces clickable alternative predictions",
+      "passed": true,
+      "detail": {
+        "alternative": "25+/4"
+      }
+    },
+    {
+      "name": "Save produces a PNG download",
+      "passed": true
+    },
+    {
+      "name": "Camera starts, processes frames and releases all tracks when stopped",
+      "passed": true,
+      "detail": {
+        "timing": "11 FPS · 22.8 ms/khung",
+        "syntheticCamera": true
+      }
+    },
+    {
+      "name": "Model download failure keeps mouse drawing and calculator usable",
+      "passed": true
+    },
+    {
+      "name": "Denied camera permission shows recovery guidance and retains manual input",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": 13,
+  "failed": 0
+}

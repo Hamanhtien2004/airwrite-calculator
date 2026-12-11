@@ -3,6 +3,8 @@
 - `AirWrite_Gioi_Thieu_San_Pham.pptx`: 11 slide giới thiệu bài toán, thao tác, giao diện web, khả năng nhận diện, kết quả và liên kết demo.
 - `AirWrite_Cong_Nghe_Thuat_Toan.pptx`: 18 slide về kiến trúc, HSV, morphology, EMA, tách ký tự, CNN, dữ liệu, huấn luyện, beam search, bộ tính, ONNX và GitHub Pages.
 
+Hai bản PDF cùng tên do Microsoft PowerPoint xuất trực tiếp từ deck cuối, phù hợp để xem nhanh hoặc chia sẻ khi thiết bị chưa có PowerPoint. Dùng PPTX để chỉnh sửa nội dung và xem ghi chú thuyết trình.
+
 Các tệp chứa văn bản, bảng và sơ đồ chỉnh sửa được. Ghi chú người thuyết trình ở mỗi slide nêu nguồn và phạm vi của số liệu. Độ chính xác 98,8961% thuộc tập test ký tự độc lập, chưa đại diện cho độ chính xác cả biểu thức qua camera thực tế.
 
 ## Xuất lại

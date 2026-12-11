@@ -1,0 +1,26 @@
+{
+  "base": "https://hamanhtien2004.github.io/airwrite-calculator/",
+  "results": [
+    {
+      "url": "https://hamanhtien2004.github.io/airwrite-calculator/models/air_math_cnn.onnx",
+      "status": 200,
+      "bytes": 1916665,
+      "sha256": "c5d28ce57a94abbe0a6f70afe1dfc6375af88505e88fff5ae5dbdf0de9d751a8",
+      "matchesSource": true
+    },
+    {
+      "url": "https://hamanhtien2004.github.io/airwrite-calculator/downloads/AirWrite_Gioi_Thieu_San_Pham.pptx",
+      "status": 200,
+      "bytes": 264368,
+      "sha256": "916e29dd82e8cf1145c0c0b99b137fd36a21ba16513a9614cabe000d63617d20",
+      "matchesSource": true
+    },
+    {
+      "url": "https://hamanhtien2004.github.io/airwrite-calculator/downloads/AirWrite_Cong_Nghe_Thuat_Toan.pptx",
+      "status": 200,
+      "bytes": 86223,
+      "sha256": "62ff9423b07f38707e9e4b3bb31d640df0c1310327eb6de2153ab6eb47279610",
+      "matchesSource": true
+    }
+  ]
+}
